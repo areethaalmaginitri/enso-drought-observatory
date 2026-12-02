@@ -23,7 +23,7 @@ st.set_page_config(
 # =========================
 # 2. HELPER & CACHED LOADERS
 # =========================
-OUTPUT_DIR = "output"
+OUTPUT_DIR = ""
 
 def normalize_region(name):
     name = str(name).upper().strip()
@@ -809,7 +809,7 @@ elif menu == "Drought Hazard":
     # =====================================================
     # DATA
     # =====================================================
-    hazard_path = "output/bahaya_kabkota.csv"
+    hazard_path = "bahaya_kabkota.csv"
 
     if not os.path.exists(hazard_path):
         st.error(f"Data tidak ditemukan: {hazard_path}")
@@ -1104,7 +1104,7 @@ elif menu == "Hazard Comparison":
     </div>
     """, unsafe_allow_html=True)
 
-    hazard_file = "output/bahaya_kabkota.csv"
+    hazard_file = "bahaya_kabkota.csv"
 
     if not os.path.exists(hazard_file):
         st.error("File bahaya_kabkota.csv tidak ditemukan.")
@@ -1367,8 +1367,8 @@ elif menu == "Climate Composite":
     </div>
     """, unsafe_allow_html=True)
 
-    nc_file = "output/komposit_selisih.nc"
-    csv_file = "output/ringkasan_signifikansi.csv"
+    nc_file = "komposit_selisih.nc"
+    csv_file = "ringkasan_signifikansi.csv"
 
     if not os.path.exists(nc_file):
         st.error("File komposit_selisih.nc tidak ditemukan.")
@@ -1736,7 +1736,7 @@ elif menu == "Regional Analysis":
     st.title("Regional Drought Analysis")
     st.caption("District-level drought characteristics across ENSO conditions.")
 
-    hazard_file = "output/bahaya_kabkota.csv"
+    hazard_file = "bahaya_kabkota.csv"
 
     if not os.path.exists(hazard_file):
         st.error("File bahaya_kabkota.csv tidak ditemukan.")
@@ -1925,7 +1925,7 @@ elif menu == "Spatial Characteristics":
     st.title("Spatial Characteristics")
     st.caption("Spatial distribution and regional concentration of meteorological drought hazard.")
 
-    hazard_file = "output/bahaya_kabkota.csv"
+    hazard_file = "bahaya_kabkota.csv"
 
     if not os.path.exists(hazard_file):
         st.error("File bahaya_kabkota.csv tidak ditemukan.")
@@ -2353,7 +2353,7 @@ elif menu == "Partial Correlation":
         f"{index_selected}_p"
     )
 
-    nc_path = "output/korelasi_parsial.nc"
+    nc_path = "korelasi_parsial.nc"
 
     # =====================================================
     # BENJAMINI-HOCHBERG FDR
