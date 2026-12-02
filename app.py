@@ -425,10 +425,7 @@ if st.session_state.show_cover:
 # LOAD STUDY AREA
 # =========================
 
-gadm = gpd.read_file("data/gadm41_IDN_2.shp")
-jatim = gadm[gadm["NAME_1"] == "Jawa Timur"].copy()
-jatim = jatim.to_crs("EPSG:4326")
-jatim = jatim.reset_index(drop=True)
+jatim = load_jatim_shapefile("data/jatim_kabkota.shp")
 geojson_jatim = jatim.__geo_interface__
 
 # =========================
