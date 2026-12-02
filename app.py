@@ -34,7 +34,7 @@ def normalize_region(name):
     return name
 
 @st.cache_data
-def load_jatim_shapefile(shp_path="data/jatim_kabkota.shp"):
+def load_jatim_shapefile(shp_path="jatim_kabkota.shp"):
     gdf = gpd.read_file(shp_path)
     if "NAME_1" in gdf.columns:
         filtered = gdf[gdf["NAME_1"].astype(str).str.upper() == "JAWA TIMUR"]
@@ -425,7 +425,7 @@ if st.session_state.show_cover:
 # LOAD STUDY AREA
 # =========================
 
-jatim = load_jatim_shapefile("data/jatim_kabkota.shp")
+jatim = load_jatim_shapefile("jatim_kabkota.shp")
 geojson_jatim = jatim.__geo_interface__
 
 # =========================
