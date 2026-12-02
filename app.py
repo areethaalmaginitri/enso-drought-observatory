@@ -34,11 +34,16 @@ def normalize_region(name):
     return name
 
 @st.cache_data
-def load_jatim_shapefile(shp_path="data/gadm41_IDN_2.shp"):
-    gadm = gpd.read_file(shp_path)
-    jatim = gadm[gadm["NAME_1"] == "Jawa Timur"].copy()
+def load_jatim_shapefile(shp_path="data/jatim_kabkota.shp"):
+    gdf = gpd.read_file(shp_path)
+    if "NAME_1" in gdf.columns:
+        filtered = gdf[gdf["NAME_1"].astype(str).str.upper() == "JAWA TIMUR"]
+        jatim = filtered.copy() if not filtered.empty else gdf.copy()
+    else:
+        jatim = gdf.copy()
     jatim = jatim.to_crs("EPSG:4326").reset_index(drop=True)
-    jatim["map_id"] = jatim["GID_2"].astype(str)
+    if "GID_2" in jatim.columns:
+        jatim["map_id"] = jatim["GID_2"].astype(str)
     return jatim
 
 def get_output_path(filename):
